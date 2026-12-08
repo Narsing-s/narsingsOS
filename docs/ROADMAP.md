@@ -3,9 +3,9 @@
 ## Phase 0 — Project foundation
 - [x] Create official GitHub repository
 - [x] Define project scope and safety principles
-- [ ] Verify exact Pixel 10a product identity, codename, Android build and supported source branches
+- [x] Verify Pixel 10a identity, codename, SoC and launch OS; collect exact installed build and resolve kernel branch before integration
 - [ ] Select compatible AOSP baseline
-- [ ] Document host build requirements and reproducible setup
+- [x] Document official AOSP host requirements; reproducible setup still pending
 
 ## Phase 1 — Device research and source audit
 - [ ] Locate authoritative Google factory images and device documentation
