@@ -4,6 +4,8 @@ This is the first installable-app source prototype, separate from the NarsingOS 
 
 ## Current scope
 - Native Android dashboard with privacy checkup shortcuts.
+- Read-only device snapshot showing manufacturer/model, Android release/API level, security patch, battery percentage, charging state and battery temperature using Android system APIs.
+- Pixel-friendly quick controls for Display, Sound, Wi-Fi, Storage and Accessibility; these open Android Settings and never silently change device configuration.
 - Offline local assistant preview with a temporary in-memory scratchpad and live word/character counts.
 - Explicit notice that no AI model is installed or connected; this is a UI and local text-tool prototype, not generative AI.
 - Android privacy, security and battery settings shortcuts.
