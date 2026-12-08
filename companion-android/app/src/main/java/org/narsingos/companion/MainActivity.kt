@@ -7,7 +7,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
-import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -79,6 +78,11 @@ class MainActivity : Activity() {
         aiCard.addView(toggle, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(14) })
         page.addView(aiCard)
 
+        page.addView(sectionTitle("Local data"))
+        page.addView(actionCard("Reset local preferences", "Clear the only preference this prototype stores on this device. This does not affect Android settings or other apps.", "Reset preferences") {
+            confirmLocalReset()
+        })
+
         page.addView(sectionTitle("Performance"))
         page.addView(actionCard("Battery settings", "Explore Android battery and power settings. No background service runs from this app.", "Open battery settings") {
             openIntent(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
@@ -90,6 +94,18 @@ class MainActivity : Activity() {
         })
         page.addView(text("NarsingOS Companion  •  Prototype 0.1.0\nNot the NarsingOS operating system. No ROM is installed or modified.", 12, muted, false, top = 24))
         setContentView(scroll)
+    }
+
+    private fun confirmLocalReset() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Reset local preferences?")
+            .setMessage("This clears the remote-AI preference stored by NarsingOS Companion. No other app data or Android settings will be changed.")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Reset") { _, _ ->
+                prefs.edit().clear().apply()
+                renderDashboard()
+            }
+            .show()
     }
 
     private fun sectionTitle(value: String): TextView =
@@ -152,7 +168,7 @@ class MainActivity : Activity() {
                 "It stores one local preference: whether you have enabled the future remote-AI preference switch. " +
                 "That switch does not connect to a provider.\n\n" +
                 "No analytics, advertising SDK, account, cloud sync or background service is included. " +
-                "Uninstalling the app removes its private app data."
+                "Use Reset local preferences to clear the stored preference, or uninstall the app to remove its private app data."
             )
             .setPositiveButton("Got it", null)
             .show()
