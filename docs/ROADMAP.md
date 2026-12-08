@@ -56,6 +56,8 @@
 - [ ] Accessible launcher and system UI customizations
 - [ ] Privacy dashboard based on accurate Android permission data
 - [x] Add an unprivileged offline assistant preview with an in-memory scratchpad and live text counts (no model connected)
+- [x] Add a read-only device snapshot for model, Android version, security patch and battery status
+- [x] Add quick links to Display, Sound, Wi-Fi, Storage and Accessibility settings
 - [ ] Optional remote AI only with user-managed credentials and explicit data disclosure
 - [ ] Battery and thermal-aware profiles validated by measurement
 - [ ] Community feedback and feature voting
