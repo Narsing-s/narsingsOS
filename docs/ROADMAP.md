@@ -55,7 +55,7 @@
 - [ ] Branding, boot animation and wallpapers
 - [ ] Accessible launcher and system UI customizations
 - [ ] Privacy dashboard based on accurate Android permission data
-- [ ] Local-first assistant prototype as an unprivileged app
+- [x] Add an unprivileged offline assistant preview with an in-memory scratchpad and live text counts (no model connected)
 - [ ] Optional remote AI only with user-managed credentials and explicit data disclosure
 - [ ] Battery and thermal-aware profiles validated by measurement
 - [ ] Community feedback and feature voting

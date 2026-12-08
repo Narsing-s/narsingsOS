@@ -8,9 +8,12 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.text.Editable
+import android.text.TextWatcher
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -50,6 +53,10 @@ class MainActivity : Activity() {
         status.addView(text("This prototype works offline. It has no internet permission and does not read your personal data.", 14, muted, false, top = 7))
         status.addView(text("●  No network access     ●  No sensitive permissions", 12, mint, true, top = 14))
         page.addView(status)
+
+        page.addView(actionCard("Local assistant preview", "A private offline workspace for drafting and checking text. No AI model is connected and nothing leaves this screen.", "Open local assistant") {
+            renderLocalAssistant()
+        })
 
         page.addView(sectionTitle("Privacy checkup"))
         page.addView(actionCard("App permissions", "Review camera, microphone, location and other app access in Android Settings.", "Open app settings") {
@@ -102,6 +109,88 @@ class MainActivity : Activity() {
             showDataDetails()
         })
         page.addView(text("NarsingOS Companion  •  Prototype 0.1.0\nNot the NarsingOS operating system. No ROM is installed or modified.", 12, muted, false, top = 24))
+        setContentView(scroll)
+    }
+
+
+    private fun renderLocalAssistant() {
+        val scroll = ScrollView(this).apply {
+            setBackgroundColor(bgColor)
+            isFillViewport = true
+        }
+        val page = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22), dp(24), dp(22), dp(32))
+        }
+        scroll.addView(page)
+
+        val back = Button(this).apply {
+            text = "←  Back to dashboard"
+            isAllCaps = false
+            setTextColor(mint)
+            setBackgroundColor(surface)
+            contentDescription = "Back to NarsingOS privacy dashboard"
+            minHeight = dp(48)
+            setOnClickListener { renderDashboard() }
+        }
+        page.addView(back, LinearLayout.LayoutParams(-1, dp(48)))
+        page.addView(text("NARSINGOS / LOCAL", 12, mint, true, top = 24))
+        page.addView(text("Your private\nworkspace.", 30, Color.WHITE, true, top = 8))
+        page.addView(text("Write or paste text below. This screen works offline and keeps the text in memory only while it is open.", 15, muted, false, top = 10))
+
+        val notice = card()
+        notice.addView(text("PREVIEW — NOT AN AI MODEL", 12, mint, true))
+        notice.addView(text("No language model is installed or connected. This preview provides local text entry and basic word/character counts only. It does not generate answers or send your text anywhere.", 14, muted, false, top = 8))
+        page.addView(notice)
+
+        page.addView(sectionTitle("Private scratchpad"))
+        val editor = EditText(this).apply {
+            hint = "Start writing here…"
+            setHintTextColor(muted)
+            setTextColor(Color.WHITE)
+            textSize = 16f
+            gravity = Gravity.TOP or Gravity.START
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or
+                android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            minHeight = dp(190)
+            setPadding(dp(14), dp(14), dp(14), dp(14))
+            background = GradientDrawable().apply {
+                setColor(surface)
+                cornerRadius = dp(16).toFloat()
+                setStroke(dp(1), Color.rgb(65, 87, 96))
+            }
+            contentDescription = "Private scratchpad. Text stays in memory while this screen is open and is not saved."
+        }
+        page.addView(editor, LinearLayout.LayoutParams(-1, dp(210)).apply { topMargin = dp(10) })
+
+        val count = text("0 words  •  0 characters", 14, mint, true, top = 12)
+        page.addView(count)
+        editor.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, countBefore: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, countAfter: Int) {
+                val value = s?.toString().orEmpty()
+                val words = value.trim().split(Regex("\\s+")).count { it.isNotEmpty() }
+                count.text = "$words words  •  ${value.length} characters"
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+
+        val clear = Button(this).apply {
+            text = "Clear scratchpad"
+            isAllCaps = false
+            setTextColor(bgColor)
+            setBackgroundColor(mint)
+            minHeight = dp(48)
+            contentDescription = "Clear all text from the temporary scratchpad"
+            setOnClickListener {
+                editor.text?.clear()
+                editor.requestFocus()
+            }
+        }
+        page.addView(clear, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(14) })
+        page.addView(text("Privacy note: leaving this screen discards the scratchpad text. It is not written to SharedPreferences, files, backups or a server.", 13, muted, false, top = 18))
+        page.addView(text("NarsingOS Companion • Local assistant preview", 12, muted, false, top = 24))
         setContentView(scroll)
     }
 
