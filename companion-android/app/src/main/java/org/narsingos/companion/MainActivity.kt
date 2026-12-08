@@ -54,6 +54,25 @@ class MainActivity : Activity() {
         status.addView(text("●  No network access     ●  No sensitive permissions", 12, mint, true, top = 14))
         page.addView(status)
 
+        page.addView(deviceSnapshotCard())
+
+        page.addView(sectionTitle("Pixel quick controls"))
+        page.addView(actionCard("Display & brightness", "Open Android display controls for brightness, screen timeout, dark theme and display size.", "Open display settings") {
+            openIntent(Intent(Settings.ACTION_DISPLAY_SETTINGS))
+        })
+        page.addView(actionCard("Sound & vibration", "Manage ringtone, notification volume, vibration and Do Not Disturb in Android Settings.", "Open sound settings") {
+            openIntent(Intent(Settings.ACTION_SOUND_SETTINGS))
+        })
+        page.addView(actionCard("Wi-Fi & connectivity", "Open Android network controls to manage Wi-Fi and mobile connectivity. This app does not read network traffic.", "Open network settings") {
+            openIntent(Intent(Settings.ACTION_WIFI_SETTINGS))
+        })
+        page.addView(actionCard("Storage", "Review device storage usage and Android storage controls. NarsingOS Companion does not scan your files.", "Open storage settings") {
+            openIntent(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+        })
+        page.addView(actionCard("Accessibility", "Open TalkBack, display and interaction accessibility options.", "Open accessibility settings") {
+            openIntent(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        })
+
         page.addView(actionCard("Local assistant preview", "A private offline workspace for drafting and checking text. No AI model is connected and nothing leaves this screen.", "Open local assistant") {
             renderLocalAssistant()
         })
@@ -112,6 +131,43 @@ class MainActivity : Activity() {
         setContentView(scroll)
     }
 
+
+    private fun deviceSnapshotCard(): LinearLayout {
+        val box = card()
+        box.addView(text("DEVICE SNAPSHOT", 12, mint, true))
+        val details = text("", 14, muted, false, top = 10)
+        fun refresh() {
+            val battery = registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            val level = battery?.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) ?: -1
+            val scale = battery?.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, -1) ?: -1
+            val percent = if (level >= 0 && scale > 0) (level * 100 / scale).toString() + "%" else "Unavailable"
+            val status = battery?.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) ?: -1
+            val charging = when (status) {
+                android.os.BatteryManager.BATTERY_STATUS_CHARGING -> "Charging"
+                android.os.BatteryManager.BATTERY_STATUS_FULL -> "Full"
+                android.os.BatteryManager.BATTERY_STATUS_DISCHARGING -> "Not charging"
+                else -> "Unknown"
+            }
+            val tempTenths = battery?.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, -1) ?: -1
+            val temp = if (tempTenths >= 0) String.format(java.util.Locale.US, "%.1f°C", tempTenths / 10.0) else "Unavailable"
+            val patch = if (Build.VERSION.SECURITY_PATCH.isNullOrBlank()) "Not reported" else Build.VERSION.SECURITY_PATCH
+            details.text = "Model: ${Build.MANUFACTURER} ${Build.MODEL}\nAndroid: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\nSecurity patch: $patch\nBattery: $percent • $charging\nBattery temperature: $temp"
+        }
+        refresh()
+        box.addView(details)
+        val refreshButton = Button(this).apply {
+            text = "Refresh device snapshot"
+            isAllCaps = false
+            setTextColor(bgColor)
+            setBackgroundColor(mint)
+            minHeight = dp(48)
+            contentDescription = "Refresh device model, Android version, security patch and battery information"
+            setOnClickListener { refresh() }
+        }
+        box.addView(refreshButton, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
+        box.addView(text("Read-only information from Android system APIs. No device data is uploaded or stored.", 12, muted, false, top = 8))
+        return box
+    }
 
     private fun renderLocalAssistant() {
         val scroll = ScrollView(this).apply {
