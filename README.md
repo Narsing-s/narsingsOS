@@ -38,7 +38,7 @@ See [device support notes](docs/DEVICE_SUPPORT.md), [upstream source audit](docs
 
 ## Development status
 
-See [ROADMAP.md](docs/ROADMAP.md) for milestones and release gates. If you are contributing from your phone, see the [phone-only workflow](docs/PHONE_ONLY_WORKFLOW.md). The [companion app specification](docs/COMPANION_APP_SPEC.md) defines the first user-facing feature track. An early native Android prototype is now in [companion-android](companion-android/README.md); it is separate from the ROM and is not yet a tested release APK.
+See [ROADMAP.md](docs/ROADMAP.md) for milestones and release gates. If you are contributing from your phone, see the [phone-only workflow](docs/PHONE_ONLY_WORKFLOW.md). The [companion app specification](docs/COMPANION_APP_SPEC.md) defines the first user-facing feature track. An early native Android prototype is now in [companion-android](companion-android/README.md); it is separate from the ROM. GitHub Actions builds a debug APK and SHA-256 checksum, but the app has not yet been physically tested on a Pixel 10a.
 
 ### Free development
 
