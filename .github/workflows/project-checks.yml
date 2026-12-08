@@ -1,0 +1,43 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate repository structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate required project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in README.md CONTRIBUTING.md docs/ROADMAP.md docs/DEVICE_SUPPORT.md docs/PIXEL_10A_RESEARCH.md docs/CLOUD_BUILD_HOST.md scripts/check-build-host.sh; do
+            test -s "$file" || { echo "Missing or empty required file: $file"; exit 1; }
+            echo "[PASS] $file"
+          done
+
+      - name: Check shell script syntax
+        run: bash -n scripts/check-build-host.sh
+
+      - name: Check documentation safety gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'Do not flash experimental images' README.md
+          grep -q 'Do not unlock, erase, flash' docs/DEVICE_SUPPORT.md
+          grep -q 'No cloud server is provisioned yet' docs/CLOUD_BUILD_HOST.md
+          echo "Safety documentation checks passed."
