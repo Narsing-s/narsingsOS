@@ -3,30 +3,32 @@
 ## Target
 
 - Marketing name: Google Pixel 10a
-- Candidate codename: `stallion`
-- CPU architecture: ARM64 (expected; verify from authoritative device sources)
-- SoC, kernel branch, Android release and partition details: **not yet verified in this repository**
+- Device codename: `stallion` (confirmed by Google's factory-image listing and independent device-maintainer references)
+- Architecture: ARM64
+- SoC: Google Tensor G4 (Google specification)
+- Launch OS: Android 16 (Google specification)
+- Exact installed build fingerprint: not yet collected from the user's phone
 
-## Evidence required before implementation
+## Evidence
 
-Record each fact with an authoritative source URL and the exact build/device revision:
-
-| Item | Status | Evidence |
+| Item | Current finding | Evidence / status |
 |---|---|---|
-| Product/codename mapping | Needs verification | Pending |
-| Factory image availability | Needs verification | Pending |
-| AOSP compatibility | Needs verification | Pending |
-| Kernel source and branch | Needs verification | Pending |
-| Device tree availability | Needs verification | Pending |
-| Vendor components and licensing | Needs verification | Pending |
-| Bootloader/AVB constraints | Needs verification | Pending |
-| Partition and flashing layout | Needs verification | Pending |
+| Product/codename mapping | Pixel 10a = `stallion` | Google factory-image listing; see [research notes](PIXEL_10A_RESEARCH.md) |
+| SoC | Tensor G4 | Google product specifications |
+| Launch Android version | Android 16 | Google product specifications |
+| Factory images | Listed for `stallion` | Google Android factory-image page |
+| Kernel branch | Not finalized | CalyxOS and LineageOS references indicate 6.1; another evaluated configuration lists 6.6. Must match exact build |
+| AOSP/device manifest | Not finalized | Requires branch and firmware compatibility audit |
+| Device tree | Not yet audited | Must verify source quality, history, maintainership and completeness |
+| Vendor components and licensing | Not yet audited | No blobs committed |
+| Bootloader/AVB and partition details | Not yet audited | No flashing instructions |
+| Exact user device build | Not collected | Read-only device information needed |
 
 ## Source policy
 
-Prefer official Google Android factory images, Google's public kernel sources, AOSP documentation, and clearly maintained device-specific source repositories. A repository for another device (including Xiaomi Mido) is a learning reference only and must not be copied as Pixel hardware support.
+Prefer official Google factory images, Google's public kernel sources, AOSP documentation, and maintained device-specific source repositories. A repository for another device (including Xiaomi Mido) is a learning reference only and must not be copied as Pixel hardware support.
 
-Do not guess repository names, branches, partition names, kernel configurations, vendor paths, or flash commands.
+Do not guess repository names, branches, partition names, kernel configurations, vendor paths, or flash commands. Resolve the kernel-version/source discrepancy against the exact stock build before selecting a kernel branch.
 
 ## Hardware validation matrix
 
