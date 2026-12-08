@@ -1,7 +1,8 @@
 {
   "name": "NarsingOS Free Development",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "hostRequirements": { "cpus": 2 },
+  "hostRequirements": {
+    "cpus": 2
+  },
   "customizations": {
     "vscode": {
       "extensions": [
