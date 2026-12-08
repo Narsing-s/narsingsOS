@@ -4,6 +4,8 @@ This is the first installable-app source prototype, separate from the NarsingOS 
 
 ## Current scope
 - Native Android dashboard with privacy checkup shortcuts.
+- Offline local assistant preview with a temporary in-memory scratchpad and live word/character counts.
+- Explicit notice that no AI model is installed or connected; this is a UI and local text-tool prototype, not generative AI.
 - Android privacy, security and battery settings shortcuts.
 - A local-only preference switch for a possible future remote-AI feature. It does not connect to an AI provider.
 - A confirmation-protected action to clear the app's local preference.
@@ -16,6 +18,7 @@ This is the first installable-app source prototype, separate from the NarsingOS 
 - No contacts, messages, photos, camera, microphone, location, accessibility, VPN, device-admin or notification-listener permission.
 - No analytics, advertising SDK, account, cloud service or background worker.
 - One local preference is stored in app-private SharedPreferences.
+- Scratchpad text is held only in the active screen's memory and is discarded when leaving that screen; it is not persisted.
 - Core screen works offline.
 - Reset local preferences clears the stored preference after confirmation.
 - Settings shortcuts only open Android's own settings screens; the app does not change device security settings.
