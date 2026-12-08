@@ -1,0 +1,162 @@
+package org.narsingos.companion
+
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.provider.Settings
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+
+class MainActivity : Activity() {
+    private val background = Color.rgb(16, 24, 32)
+    private val surface = Color.rgb(27, 39, 49)
+    private val mint = Color.rgb(121, 226, 192)
+    private val muted = Color.rgb(169, 184, 194)
+    private val prefs by lazy { getSharedPreferences("narsingos_local", MODE_PRIVATE) }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.statusBarColor = background
+        window.navigationBarColor = background
+        renderDashboard()
+    }
+
+    private fun renderDashboard() {
+        val scroll = ScrollView(this).apply {
+            setBackgroundColor(background)
+            isFillViewport = true
+        }
+        val page = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22), dp(28), dp(22), dp(32))
+        }
+        scroll.addView(page)
+
+        page.addView(text("NARSINGOS", 13, mint, true))
+        page.addView(text("Your privacy,\nyour control.", 32, Color.WHITE, true, top = 10))
+        page.addView(text("A simple companion for a more transparent Android experience.", 15, muted, false, top = 10))
+
+        val status = card()
+        status.addView(text("PRIVACY STATUS", 12, mint, true))
+        status.addView(text("Protected by default", 21, Color.WHITE, true, top = 8))
+        status.addView(text("This prototype works offline. It has no internet permission and does not read your personal data.", 14, muted, false, top = 7))
+        status.addView(text("●  No network access     ●  No sensitive permissions", 12, mint, true, top = 14))
+        page.addView(status)
+
+        page.addView(sectionTitle("Privacy checkup"))
+        page.addView(actionCard("App permissions", "Review camera, microphone, location and other app access in Android Settings.", "Open app settings") {
+            openIntent(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        })
+        page.addView(actionCard("Android privacy", "Visit Android's own privacy controls. NarsingOS Companion does not scan or change other apps.", "Open privacy settings") {
+            openIntent(Intent(Settings.ACTION_PRIVACY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        })
+
+        page.addView(sectionTitle("AI privacy"))
+        val aiCard = card()
+        aiCard.addView(text("Remote AI permission", 18, Color.WHITE, true))
+        aiCard.addView(text("Off by default. No AI provider is connected in this prototype. This switch records your preference locally only; it does not send data or activate an AI service.", 14, muted, false, top = 7))
+        val enabled = prefs.getBoolean("remote_ai_preference", false)
+        val toggle = Button(this).apply {
+            text = if (enabled) "Preference: ON (local only)" else "Preference: OFF"
+            isAllCaps = false
+            setTextColor(background)
+            setBackgroundColor(mint)
+            setOnClickListener {
+                val next = !prefs.getBoolean("remote_ai_preference", false)
+                prefs.edit().putBoolean("remote_ai_preference", next).apply()
+                renderDashboard()
+            }
+        }
+        aiCard.addView(toggle, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(14) })
+        page.addView(aiCard)
+
+        page.addView(sectionTitle("Performance"))
+        page.addView(actionCard("Battery settings", "Explore Android battery and power settings. No background service runs from this app.", "Open battery settings") {
+            openIntent(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
+        })
+
+        page.addView(sectionTitle("Transparency"))
+        page.addView(actionCard("What this app can access", "No internet, contacts, messages, photos, microphone, camera, location, accessibility or notification-listener permission is declared.", "View data details") {
+            showDataDetails()
+        })
+        page.addView(text("NarsingOS Companion  •  Prototype 0.1.0\nNot the NarsingOS operating system. No ROM is installed or modified.", 12, muted, false, top = 24))
+        setContentView(scroll)
+    }
+
+    private fun sectionTitle(value: String): TextView =
+        text(value, 20, Color.WHITE, true, top = 24).apply {
+            setPadding(2, dp(4), 0, dp(4))
+        }
+
+    private fun actionCard(title: String, description: String, action: String, onClick: () -> Unit): LinearLayout {
+        val box = card()
+        box.addView(text(title, 18, Color.WHITE, true))
+        box.addView(text(description, 14, muted, false, top = 7))
+        val button = Button(this).apply {
+            text = action
+            isAllCaps = false
+            setTextColor(background)
+            setBackgroundColor(mint)
+            setOnClickListener { onClick() }
+        }
+        box.addView(button, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(12) })
+        return box
+    }
+
+    private fun card() = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(17), dp(17), dp(17), dp(17))
+        background = GradientDrawable().apply {
+            setColor(surface)
+            cornerRadius = dp(20).toFloat()
+        }
+        val params = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(14) }
+        layoutParams = params
+    }
+
+    private fun text(value: String, size: Int, color: Int, bold: Boolean, top: Int = 0) =
+        TextView(this).apply {
+            text = value
+            textSize = size.toFloat()
+            setTextColor(color)
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+            gravity = Gravity.START
+            setLineSpacing(dp(2).toFloat(), 1f)
+            if (top > 0) setPadding(0, dp(top), 0, 0)
+        }
+
+    private fun openIntent(intent: Intent) {
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        } catch (_: SecurityException) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
+    }
+
+    private fun showDataDetails() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Data and permissions")
+            .setMessage(
+                "This prototype declares no Android runtime permissions and no INTERNET permission.\n\n" +
+                "It stores one local preference: whether you have enabled the future remote-AI preference switch. " +
+                "That switch does not connect to a provider.\n\n" +
+                "No analytics, advertising SDK, account, cloud sync or background service is included. " +
+                "Uninstalling the app removes its private app data."
+            )
+            .setPositiveButton("Got it", null)
+            .show()
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+}
