@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in README.md CONTRIBUTING.md docs/ROADMAP.md docs/DEVICE_SUPPORT.md docs/PIXEL_10A_RESEARCH.md docs/PIXEL_10A_UPSTREAM_SOURCE_AUDIT.md docs/CLOUD_BUILD_HOST.md docs/FREE_DEVELOPMENT.md docs/PRODUCT_VISION.md docs/AI_PRIVACY_ARCHITECTURE.md docs/PIXEL_10A_IMPLEMENTATION_PLAN.md docs/COMMUNITY.md scripts/check-build-host.sh scripts/collect-pixel-facts.sh .devcontainer/devcontainer.json .devcontainer/post-create.sh; do
+          for file in README.md CONTRIBUTING.md docs/ROADMAP.md docs/DEVICE_SUPPORT.md docs/PIXEL_10A_RESEARCH.md docs/PIXEL_10A_UPSTREAM_SOURCE_AUDIT.md docs/CLOUD_BUILD_HOST.md docs/FREE_DEVELOPMENT.md docs/PRODUCT_VISION.md docs/AI_PRIVACY_ARCHITECTURE.md docs/PIXEL_10A_IMPLEMENTATION_PLAN.md docs/COMMUNITY.md docs/PHONE_ONLY_WORKFLOW.md docs/COMPANION_APP_SPEC.md scripts/check-build-host.sh scripts/collect-pixel-facts.sh .devcontainer/devcontainer.json .devcontainer/post-create.sh; do
             test -s "$file" || { echo "Missing or empty required file: $file"; exit 1; }
             echo "[PASS] $file"
           done
