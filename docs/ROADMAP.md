@@ -8,7 +8,8 @@
 - [x] Document consent-first AI and privacy architecture
 - [x] Define community transparency and contribution approach
 - [ ] Select compatible stable AOSP baseline after exact-build/source audit
-- [x] Document a safe phone-only method to report Android version, security patch and build number\n- [ ] Record exact installed device build fingerprint
+- [x] Document a safe phone-only method to report Android version, security patch and build number
+- [ ] Record exact installed device build fingerprint
 
 ## Phase 1 — Device research and source audit
 - [x] Locate a maintained Pixel 10a device tree
@@ -40,7 +41,13 @@
 - [ ] Test display, touch, audio, camera, cellular, Wi-Fi, Bluetooth, GPS, NFC, fingerprint, sensors and charging
 - [ ] Document failures and recovery procedures
 
-## Phase 4 — NarsingOS experience\n- [x] Define a low-risk companion app track that runs as a normal Android app\n- [x] Specify first-release privacy checkup and consent-first AI requirements\n- [ ] Create and test the companion app UI on supported Android versions
+## Phase 4 — NarsingOS experience
+- [x] Define a low-risk companion app track that runs as a normal Android app
+- [x] Specify first-release privacy checkup and consent-first AI requirements
+- [x] Create the first native Android companion dashboard prototype
+- [x] Add a privacy-minimal manifest and a free GitHub Actions debug-build workflow
+- [ ] Build and test the companion app on supported Android versions
+- [ ] Verify all Android Settings shortcuts on Pixel 10a
 - [ ] Branding, boot animation and wallpapers
 - [ ] Accessible launcher and system UI customizations
 - [ ] Privacy dashboard based on accurate Android permission data
@@ -58,7 +65,6 @@
 - [ ] Alpha release only after device validation
 
 ## Non-negotiable release gates
-
 - No unsupported device claims.
 - No proprietary binaries committed without license review.
 - No public flashing instructions before exact-device validation.
