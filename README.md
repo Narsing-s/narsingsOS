@@ -10,7 +10,7 @@ NarsingOS is a community-driven Android operating system project focused on a di
 ## Target device
 
 - Device: Google Pixel 10a
-- Device codename: `stallion` (to be verified against authoritative device/build sources before integration)
+- Device codename: `stallion` (confirmed by Google's factory-image listing and independent device-maintainer references)
 - Architecture: ARM64
 - Base: Android Open Source Project (AOSP), with a compatible supported Android release
 - Initial objective: reproducible source setup and device-support research, followed by a verified bring-up
@@ -35,7 +35,7 @@ NarsingOS is a community-driven Android operating system project focused on a di
 
 ## Development phases
 
-See [ROADMAP.md](docs/ROADMAP.md) and [device support notes](docs/DEVICE_SUPPORT.md).
+See [ROADMAP.md](docs/ROADMAP.md), [device support notes](docs/DEVICE_SUPPORT.md), and [Pixel 10a research](docs/PIXEL_10A_RESEARCH.md).
 
 ## Safety
 
