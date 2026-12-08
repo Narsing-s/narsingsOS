@@ -17,7 +17,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 
 class MainActivity : Activity() {
-    private val background = Color.rgb(16, 24, 32)
+    private val bgColor = Color.rgb(16, 24, 32)
     private val surface = Color.rgb(27, 39, 49)
     private val mint = Color.rgb(121, 226, 192)
     private val muted = Color.rgb(169, 184, 194)
@@ -25,14 +25,14 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = background
-        window.navigationBarColor = background
+        window.statusBarColor = bgColor
+        window.navigationBarColor = bgColor
         renderDashboard()
     }
 
     private fun renderDashboard() {
         val scroll = ScrollView(this).apply {
-            setBackgroundColor(background)
+            setBackgroundColor(bgColor)
             isFillViewport = true
         }
         val page = LinearLayout(this).apply {
@@ -68,7 +68,7 @@ class MainActivity : Activity() {
         val toggle = Button(this).apply {
             text = if (enabled) "Preference: ON (local only)" else "Preference: OFF"
             isAllCaps = false
-            setTextColor(background)
+            setTextColor(bgColor)
             setBackgroundColor(mint)
             setOnClickListener {
                 val next = !prefs.getBoolean("remote_ai_preference", false)
@@ -104,7 +104,7 @@ class MainActivity : Activity() {
         val button = Button(this).apply {
             text = action
             isAllCaps = false
-            setTextColor(background)
+            setTextColor(bgColor)
             setBackgroundColor(mint)
             setOnClickListener { onClick() }
         }
