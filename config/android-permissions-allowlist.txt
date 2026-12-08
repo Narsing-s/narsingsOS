@@ -1,0 +1,2 @@
+# Intentionally empty: the companion prototype requests no Android permissions.
+# Any future permission requires a documented privacy review and explicit approval.
