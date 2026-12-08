@@ -5,13 +5,13 @@ Use it for source editing, device-support research, scripts, and repository chec
 
 ## Cost safeguards
 
-- Use only the included GitHub Free Codespaces quota.
-- Choose the **2-core** machine option.
+- Personal GitHub Free accounts currently include 120 core-hours and 15 GB-month of Codespaces storage. A 2-core machine uses 2 core-hours per active hour, so that is up to 60 active hours if you use no other Codespaces compute.
+- Choose the **2-core** machine option. Verify the current allowance in your billing settings because GitHub can change plan allowances.
 - Check the current included core-hour and storage allowance in GitHub account billing/settings before creating a Codespace; allowances can change.
 - Stop the Codespace when finished and delete it when it is no longer needed.
 - Do not upgrade, enable paid usage, raise spending limits, or select a paid machine.
 - If GitHub displays a payment prompt or says the session will be billed, cancel and use the GitHub web editor instead.
-- Codespaces can incur charges after included quota is exhausted. This repository cannot enforce your account billing limit.
+- If no payment method is configured, GitHub says Codespaces use is blocked when the included quota is exhausted. If a payment method is configured, excess use can be billed. This repository cannot enforce your account billing limit.
 
 ## Create from a phone
 
