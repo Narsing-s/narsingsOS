@@ -37,7 +37,7 @@ NarsingOS is a community-driven Android operating system project focused on a di
 
 See [ROADMAP.md](docs/ROADMAP.md), [device support notes](docs/DEVICE_SUPPORT.md), and [Pixel 10a research](docs/PIXEL_10A_RESEARCH.md).
 
-## Safety
+## Phone-only development and cloud builds\n\nUse [the cloud Linux build-host guide](docs/CLOUD_BUILD_HOST.md) to prepare a remote build machine. GitHub Actions currently runs lightweight repository checks only; it does not compile a ROM or provision paid cloud infrastructure. Run [the host preflight script](scripts/check-build-host.sh) on a candidate Linux x86_64 machine before beginning an AOSP checkout.\n\n## Safety
 
 Do not flash experimental images on a daily-use phone. Bootloader unlocking and flashing can erase data, affect device security, and make a device unusable if images are incorrect. No image from this repository should be considered safe to install until it is explicitly marked as tested for the exact device/build.
 
