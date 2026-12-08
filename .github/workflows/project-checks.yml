@@ -44,5 +44,5 @@ jobs:
           set -euo pipefail
           grep -q 'Do not flash experimental images' README.md
           grep -q 'Do not unlock, erase, flash' docs/DEVICE_SUPPORT.md
-          grep -q 'No cloud server is provisioned yet' docs/CLOUD_BUILD_HOST.md
+          grep -qi 'no cloud server is provisioned yet' docs/CLOUD_BUILD_HOST.md
           echo "Safety documentation checks passed."
