@@ -24,7 +24,7 @@ Read [the product vision](docs/PRODUCT_VISION.md), [AI and privacy architecture]
 - Architecture: ARM64
 - Base: AOSP, on a stable release with verified matching device and firmware sources
 
-See [device support notes](docs/DEVICE_SUPPORT.md), [Pixel 10a research](docs/PIXEL_10A_RESEARCH.md), and [implementation plan](docs/PIXEL_10A_IMPLEMENTATION_PLAN.md). Kernel and vendor source selection remains gated on exact-build verification.
+See [device support notes](docs/DEVICE_SUPPORT.md), [upstream source audit](docs/PIXEL_10A_UPSTREAM_SOURCE_AUDIT.md), [Pixel 10a research](docs/PIXEL_10A_RESEARCH.md), and [implementation plan](docs/PIXEL_10A_IMPLEMENTATION_PLAN.md). Kernel and vendor source selection remains gated on exact-build verification.
 
 ## Project principles
 
