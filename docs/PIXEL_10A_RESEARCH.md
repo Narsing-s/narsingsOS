@@ -2,60 +2,54 @@
 
 Last reviewed: 2026-12-08
 
-## Confirmed device identity
+## Confirmed identity
 
-- Marketing name: Google Pixel 10a.
+- Google Pixel 10a.
 - Device codename: `stallion`.
-- Google lists the Pixel 10a as launching with Android 16.
-- Google lists the Tensor G4 processor, 8 GB RAM, 128/256 GB storage, and a 5100 mAh typical battery.
-- Google factory-image listings include Pixel 10a under `stallion`.
-
-Sources:
-- Google Pixel 10a specifications: https://store.google.com/in/product/pixel_10a_specs?hl=en-IN
-- Google Pixel factory images: https://developers.google.com/android/images
-- LineageOS device page (secondary device-maintainer reference): https://lineageos.github.io/lineage_wiki/devices/stallion/
-- CalyxOS kernel build documentation (secondary project reference): https://calyxos.org/docs/development/build/kernel/
-
-## Android baseline
-
-Google's product specifications say the device launched with Android 16. Google's current Android 17 QPR3 factory-image page also lists a Pixel 10a preview build. A preview build is not automatically the right foundation for a new ROM.
-
-**Decision:** Do not pin a manifest to a preview or guessed branch yet. Select the newest stable AOSP release that has matching Pixel 10a device support, firmware compatibility, and source availability. Record the exact build fingerprint and branch before syncing sources.
+- Tensor G4 shared platform codename referenced by upstream device sources: `zumapro`.
+- ARM64 device.
 
 References:
-- Android 17 QPR3 factory images / preview listing: https://developer.android.com/about/versions/17/qpr3/download
-- AOSP build setup and requirements: https://source.android.com/docs/setup/start/requirements
+- Google Pixel factory images: https://developers.google.com/android/images
+- LineageOS Pixel 10a device page: https://lineageos.github.io/lineage_wiki/devices/stallion/
+- LineageOS Pixel 10a device source: https://github.com/LineageOS/android_device_google_stallion/tree/lineage-24.0
 
-## Kernel research — discrepancy to resolve
+## Device source discovery
 
-CalyxOS's current kernel documentation maps `stallion` (Pixel 10a) to `gs-6.1`. The LineageOS device page also lists kernel 6.1. A separate NIAP evaluation document surfaced in research lists Pixel 10a with kernel 6.6 for its evaluated Android 16 configuration. These references may describe different builds, configurations, or evaluation scope.
+The LineageOS `android_device_google_stallion` repository exists on branch `lineage-24.0`. Its `lineage.dependencies` file declares:
+- `android_device_google_zumapro` at `device/google/zumapro`
+- `android_device_google_stallion-kernels` at `device/google/stallion-kernels`
 
-**Do not select a kernel branch based on a version number alone.** Before integration, inspect the exact stock build fingerprint, boot image/kernel release, Google's matching kernel source/manifest, and the device-specific build instructions. Confirm the source branch against the actual target build.
+The device tree has AOSP and LineageOS product makefiles. Its LineageOS product metadata references Android 17 and build `CP3A.261005.005`. This is upstream build metadata only and is not evidence of the build installed on the user's phone.
 
-## Host build requirements
+The matching LineageOS kernel manifest repository is `android_kernel_google_gs-6.1_manifest`, branch `lineage-24.0`. Its manifest uses a Google common kernel tag in the Android 14 6.1 family and includes a stallion kernel build script in the kernel device definitions repository.
 
-The current AOSP requirements page specifies:
-- 64-bit x86 workstation (not an ARM laptop/phone)
-- 64-bit Linux
-- At least 400 GB free disk space
-- Minimum 64 GB RAM
+References:
+- Device tree: https://github.com/LineageOS/android_device_google_stallion/tree/lineage-24.0
+- Shared Tensor G4 configuration: https://github.com/LineageOS/android_device_google_zumapro
+- Device kernel prebuilts: https://github.com/LineageOS/android_device_google_stallion-kernels/tree/lineage-24.0
+- Kernel manifest: https://github.com/LineageOS/android_kernel_google_gs-6.1_manifest/tree/lineage-24.0
+- Kernel device build definitions: https://github.com/LineageOS/android_kernel_google_gs-6.1_devices/tree/lineage-24.0
 
-This is the official AOSP recommendation for a full current-source build, not a guarantee that every custom ROM build has identical resource needs. A practical workstation should use a fast SSD/NVMe and reliable broadband. A Windows PC can be used only as a host for a supported Linux environment; the Pixel phone itself is not a practical AOSP build machine.
+## Baseline decision
+
+Use LineageOS `lineage-24.0` as the first device-tree research candidate because it contains Pixel 10a product configuration and dependencies. Do not yet adopt it as the NarsingOS build baseline. Before pinning source revisions, confirm the user's installed build fingerprint, stable Android release compatibility, factory firmware, kernel release, vendor components, licenses, AVB and OTA requirements.
+
+## Build host
+
+A complete AOSP build needs a capable 64-bit x86_64 Linux host, substantial memory and free disk space. GitHub Actions and a small free Codespace are for lightweight checks and editing, not a full platform build. No paid build host may be provisioned without explicit approval.
 
 Reference: https://source.android.com/docs/setup/start/requirements
 
-## Next technical gates
+## Next gates
 
-1. Confirm the exact model/build fingerprint on the user's Pixel 10a without changing device state.
-2. Download and preserve the matching official factory image and checksum on the build host.
-3. Inspect official kernel source and matching branch for that build.
-4. Locate and audit maintained device configuration sources; do not assume a device tree is complete or suitable merely because it exists.
-5. Audit vendor blobs, licensing, AVB, dynamic partitions, boot/recovery and OTA requirements.
-6. Only then choose a stable AOSP manifest and begin the first source sync/build.
+1. Collect the user's Pixel 10a build fingerprint and Android security patch level using read-only commands.
+2. Match it to the official Google factory image and checksum.
+3. Inspect the stock kernel release and corresponding official source.
+4. Audit upstream device, shared platform, kernel and vendor dependencies, including license terms.
+5. Pin exact commits and manifest revisions.
+6. Only then begin source synchronization and a clean build on a suitable host.
 
-## Safety rules
+## Safety
 
-- No bootloader unlock, wipe, flash, or partition changes during research.
-- Keep the exact matching stock factory image and checksum.
-- Do not publish flash commands until the image and recovery process are validated on the exact model.
-- Never commit private signing keys, device identifiers, logs containing personal data, or proprietary vendor files without a license review.
+No bootloader unlock, wipe, flash or partition changes during research. Do not publish flashing instructions until exact-device validation and a recovery plan exist.

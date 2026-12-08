@@ -3,32 +3,40 @@
 ## Target
 
 - Marketing name: Google Pixel 10a
-- Device codename: `stallion` (confirmed by Google's factory-image listing and independent device-maintainer references)
+- Codename: `stallion`
+- SoC family: Google Tensor G4 / shared platform codename `zumapro`
 - Architecture: ARM64
-- SoC: Google Tensor G4 (Google specification)
-- Launch OS: Android 16 (Google specification)
 - Exact installed build fingerprint: not yet collected from the user's phone
 
-## Evidence
+## Current source status
 
-| Item | Current finding | Evidence / status |
+A maintained LineageOS Pixel 10a device tree has been found. Its declared dependencies are the shared Google `zumapro` device configuration and Pixel 10a kernel prebuilts. The associated LineageOS kernel manifest uses the Google GS 6.1 kernel source family.
+
+See [Pixel 10a upstream source audit](PIXEL_10A_UPSTREAM_SOURCE_AUDIT.md) for the repositories, branches and inspected makefile/dependency findings.
+
+This is a starting point for independent bring-up—not proof that NarsingOS builds or boots. Do not copy device configurations blindly or assume upstream proprietary vendor components can be redistributed.
+
+## Evidence matrix
+
+| Item | Current finding | Status |
 |---|---|---|
-| Product/codename mapping | Pixel 10a = `stallion` | Google factory-image listing; see [research notes](PIXEL_10A_RESEARCH.md) |
-| SoC | Tensor G4 | Google product specifications |
-| Launch Android version | Android 16 | Google product specifications |
-| Factory images | Listed for `stallion` | Google Android factory-image page |
-| Kernel branch | Not finalized | CalyxOS and LineageOS references indicate 6.1; another evaluated configuration lists 6.6. Must match exact build |
-| AOSP/device manifest | Not finalized | Requires branch and firmware compatibility audit |
-| Device tree | Not yet audited | Must verify source quality, history, maintainership and completeness |
-| Vendor components and licensing | Not yet audited | No blobs committed |
-| Bootloader/AVB and partition details | Not yet audited | No flashing instructions |
-| Exact user device build | Not collected | Read-only device information needed |
+| Product/codename | Pixel 10a = `stallion` | Confirmed by device maintainer and Google factory image references |
+| SoC platform | Tensor G4 / `zumapro` | Upstream device tree references shared `zumapro` config |
+| Device tree | LineageOS `android_device_google_stallion` | Found; audit and license review pending |
+| Shared platform config | LineageOS `android_device_google_zumapro` | Declared dependency |
+| Device kernel prebuilts | LineageOS `android_device_google_stallion-kernels` | Declared dependency |
+| Kernel source family | Google GS 6.1 | Used by inspected LineageOS kernel manifest |
+| Android product baseline | LineageOS `lineage-24.0` product metadata identifies Android 17 | Candidate only; not selected for NarsingOS |
+| Upstream product fingerprint | `google/stallion/stallion:17/CP3A.261005.005/16271449:user/release-keys` | Upstream metadata only; not user's device |
+| User's exact build fingerprint | Not collected | Required before pinning firmware |
+| Vendor blobs / redistribution | Vendor makefile referenced | Extraction, completeness and licensing audit pending |
+| Boot/AVB/OTA compatibility | Not yet validated for NarsingOS | Blocked |
 
 ## Source policy
 
-Prefer official Google factory images, Google's public kernel sources, AOSP documentation, and maintained device-specific source repositories. A repository for another device (including Xiaomi Mido) is a learning reference only and must not be copied as Pixel hardware support.
+Prefer official Google factory images and kernel sources, AOSP documentation, and maintained device-specific source repositories. Never reuse unrelated device trees (including Xiaomi Mido) as Pixel hardware support.
 
-Do not guess repository names, branches, partition names, kernel configurations, vendor paths, or flash commands. Resolve the kernel-version/source discrepancy against the exact stock build before selecting a kernel branch.
+Do not guess repository names, branches, partition names, vendor paths, kernel configuration, or flash commands. Pin exact upstream commits only after compatibility and license review.
 
 ## Hardware validation matrix
 

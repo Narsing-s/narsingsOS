@@ -3,24 +3,34 @@
 ## Phase 0 — Project foundation
 - [x] Create official GitHub repository
 - [x] Define project scope and safety principles
-- [x] Verify Pixel 10a identity, codename, SoC and launch OS; collect exact installed build and resolve kernel branch before integration
-- [ ] Select compatible AOSP baseline
-- [x] Document official AOSP host requirements; reproducible setup still pending
+- [x] Verify Pixel 10a identity and codename
+- [x] Define product pillars: AI, privacy and performance
+- [x] Document consent-first AI and privacy architecture
+- [x] Define community transparency and contribution approach
+- [ ] Select compatible stable AOSP baseline after exact-build/source audit
+- [x] Document a safe phone-only method to report Android version, security patch and build number\n- [ ] Record exact installed device build fingerprint
 
 ## Phase 1 — Device research and source audit
-- [ ] Locate authoritative Google factory images and device documentation
-- [ ] Identify official kernel source and matching kernel branch/configuration
-- [ ] Determine whether a maintained Pixel 10a device tree exists
-- [ ] Identify required vendor files and lawful extraction/source process
-- [ ] Record partition layout, boot chain, AVB and update constraints
+- [x] Locate a maintained Pixel 10a device tree
+- [x] Identify the declared shared platform and device-kernel dependencies
+- [x] Locate the matching LineageOS Google GS 6.1 kernel manifest and device build definitions
+- [x] Document upstream source findings and limitations
+- [ ] Confirm user's exact installed build fingerprint and security patch
+- [ ] Match official Google factory image and checksum
+- [ ] Verify stock kernel release and matching official source revision
+- [ ] Audit vendor components, extraction process and licensing
+- [ ] Pin exact upstream commits and compatible manifest
+- [ ] Record partition layout, boot chain, AVB and OTA constraints
 - [ ] Establish hardware support matrix with evidence
 
-## Phase 2 — Build infrastructure
-- [ ] Prepare supported Linux build host
-- [ ] Pin repo manifests and toolchain versions
-- [ ] Add build scripts with strict checks
-- [ ] Add CI for documentation, manifests and static validation
+## Phase 2 — Free build infrastructure
+- [x] Configure lightweight repository checks on GitHub Actions
+- [x] Document free Codespaces guardrails
+- [x] Add a read-only Pixel device facts collector
+- [ ] Pin repo manifests and toolchain versions after source audit
+- [ ] Add build scripts with strict preflight checks
 - [ ] Record build provenance and checksums
+- [ ] Confirm a suitable free build host exists before attempting a full AOSP build
 
 ## Phase 3 — Device bring-up
 - [ ] Integrate verified device configuration
@@ -30,13 +40,14 @@
 - [ ] Test display, touch, audio, camera, cellular, Wi-Fi, Bluetooth, GPS, NFC, fingerprint, sensors and charging
 - [ ] Document failures and recovery procedures
 
-## Phase 4 — NarsingOS experience
+## Phase 4 — NarsingOS experience\n- [x] Define a low-risk companion app track that runs as a normal Android app\n- [x] Specify first-release privacy checkup and consent-first AI requirements\n- [ ] Create and test the companion app UI on supported Android versions
 - [ ] Branding, boot animation and wallpapers
-- [ ] Launcher and system UI customizations
-- [ ] Settings and privacy dashboard
-- [ ] Accessibility and language improvements
-- [ ] Battery and thermal-aware profiles
-- [ ] Optional assistant features with explicit privacy controls
+- [ ] Accessible launcher and system UI customizations
+- [ ] Privacy dashboard based on accurate Android permission data
+- [ ] Local-first assistant prototype as an unprivileged app
+- [ ] Optional remote AI only with user-managed credentials and explicit data disclosure
+- [ ] Battery and thermal-aware profiles validated by measurement
+- [ ] Community feedback and feature voting
 
 ## Phase 5 — Release engineering
 - [ ] Reproducible release builds
@@ -52,3 +63,5 @@
 - No proprietary binaries committed without license review.
 - No public flashing instructions before exact-device validation.
 - No OTA rollout without signing, integrity checks and recovery strategy.
+- No paid infrastructure without explicit owner approval.
+- No AI feature may silently access or transmit private user data.
