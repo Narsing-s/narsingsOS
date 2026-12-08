@@ -11,16 +11,22 @@
 - [ ] Record exact installed device build fingerprint
 
 ## Phase 1 — Device research and source audit
-- [ ] Locate authoritative Google factory images and device documentation
-- [ ] Identify official kernel source and matching kernel branch/configuration
-- [ ] Determine whether a maintained Pixel 10a device tree exists
-- [ ] Identify required vendor files and lawful extraction/source process
-- [ ] Record partition layout, boot chain, AVB and update constraints
+- [x] Locate a maintained Pixel 10a device tree
+- [x] Identify the declared shared platform and device-kernel dependencies
+- [x] Locate the matching LineageOS Google GS 6.1 kernel manifest and device build definitions
+- [x] Document upstream source findings and limitations
+- [ ] Confirm user's exact installed build fingerprint and security patch
+- [ ] Match official Google factory image and checksum
+- [ ] Verify stock kernel release and matching official source revision
+- [ ] Audit vendor components, extraction process and licensing
+- [ ] Pin exact upstream commits and compatible manifest
+- [ ] Record partition layout, boot chain, AVB and OTA constraints
 - [ ] Establish hardware support matrix with evidence
 
 ## Phase 2 — Free build infrastructure
 - [x] Configure lightweight repository checks on GitHub Actions
 - [x] Document free Codespaces guardrails
+- [x] Add a read-only Pixel device facts collector
 - [ ] Pin repo manifests and toolchain versions after source audit
 - [ ] Add build scripts with strict preflight checks
 - [ ] Record build provenance and checksums
