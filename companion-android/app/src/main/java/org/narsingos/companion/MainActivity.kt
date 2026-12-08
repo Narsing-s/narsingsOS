@@ -171,7 +171,7 @@ class MainActivity : Activity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, countAfter: Int) {
                 val value = s?.toString().orEmpty()
                 val words = value.trim().split(Regex("\\s+")).count { it.isNotEmpty() }
-                count.text = "$words words  •  \${value.length} characters"
+                count.text = "$words words  •  ${value.length} characters"
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
