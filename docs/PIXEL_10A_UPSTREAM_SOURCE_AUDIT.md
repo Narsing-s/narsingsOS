@@ -53,3 +53,26 @@ The LineageOS kernel manifest uses the Google GS 6.1 kernel source family and in
 ## Safety and licensing
 
 Do not unlock the bootloader, wipe data, flash partitions or sideload experimental images during this research stage. Google factory images are for restoring personal devices and are subject to Google's stated terms; do not redistribute them in this repository. Preserve upstream copyright notices and licenses for all source-derived work.
+
+
+## Deeper device-tree and vendor review
+
+A follow-up inspection of the device-specific subdirectory (stallion/) confirms:
+
+- stallion/BoardConfig.mk sets the upstream boot/vendor security patch value to 2026-10-05 for this branch and includes device/google/zumapro/BoardConfig-common.mk.
+- The board configuration adds device-specific vendor kernel module load/blocklist settings, Pixel vibrator SEPolicy directories, product SEPolicy directories, Wi-Fi board configuration, and the generated vendor BoardConfig.
+- stallion/proprietary-files.txt is a substantial extraction manifest. It references product, system_ext and recovery components, including camera services, IMS/radio/eSIM, audio, Edge TPU and other Google components. Its header says blobs are extracted from Google factory images for each Android Security Bulletin.
+- The proprietary-files list is an extraction recipe, not permission to redistribute the resulting binaries. Keep extracted vendor files out of this public repository unless the relevant license/redistribution rights are independently confirmed.
+- The device product's security patch declaration is branch metadata. It must not be used as a substitute for checking the user's installed build and matching firmware.
+
+## Official build guide constraints
+
+The LineageOS Pixel 10a build guide currently documents branch lineage-24.0, breakfast stallion, and a source sync workflow. It states that Android 21-and-newer era builds require a capable x86_64 host, with 64 GB or more RAM and about 400 GB storage recommended for current branches. This is not a practical target for a free, small hosted runner. Therefore the current free-only approach remains source research, static checks, and scripts; it is not a full ROM build environment.
+
+The guide's proprietary-blob extraction section describes extracting from a device already running the matching LineageOS branch (with ADB/root) or from an installable zip. Do not attempt this on the user's daily phone during this research phase. Do not ask the user to root, unlock or flash the phone to satisfy a build prerequisite.
+
+References:
+- LineageOS Pixel 10a build guide: https://lineageos.github.io/lineage_wiki/devices/stallion/build/
+- LineageOS proprietary blob documentation: https://lineageos.github.io/lineage_wiki/proprietary_blobs.html
+- Upstream Pixel 10a BoardConfig: https://github.com/LineageOS/android_device_google_stallion/blob/lineage-24.0/stallion/BoardConfig.mk
+- Upstream proprietary extraction manifest: https://github.com/LineageOS/android_device_google_stallion/blob/lineage-24.0/stallion/proprietary-files.txt
