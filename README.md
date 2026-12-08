@@ -38,7 +38,7 @@ See [device support notes](docs/DEVICE_SUPPORT.md), [upstream source audit](docs
 
 ## Development status
 
-See [ROADMAP.md](docs/ROADMAP.md) for milestones and release gates.
+See [ROADMAP.md](docs/ROADMAP.md) for milestones and release gates. If you are contributing from your phone, see the [phone-only workflow](docs/PHONE_ONLY_WORKFLOW.md). The low-risk [companion app specification](docs/COMPANION_APP_SPEC.md) defines the first user-facing feature track without requiring a custom ROM.
 
 ### Free development
 
