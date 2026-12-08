@@ -69,6 +69,12 @@ class MainActivity : Activity() {
             isAllCaps = false
             setTextColor(bgColor)
             setBackgroundColor(mint)
+            contentDescription = if (enabled) {
+                "Remote AI preference is on. This is stored locally only and does not connect to an AI provider. Double tap to turn it off."
+            } else {
+                "Remote AI preference is off. This is stored locally only and does not connect to an AI provider. Double tap to turn it on."
+            }
+            minHeight = dp(48)
             setOnClickListener {
                 val next = !prefs.getBoolean("remote_ai_preference", false)
                 prefs.edit().putBoolean("remote_ai_preference", next).apply()
@@ -124,7 +130,7 @@ class MainActivity : Activity() {
             setBackgroundColor(mint)
             setOnClickListener { onClick() }
         }
-        box.addView(button, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(12) })
+        box.addView(button, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
         return box
     }
 
