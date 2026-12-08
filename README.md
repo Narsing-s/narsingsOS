@@ -48,7 +48,7 @@ GitHub Actions runs lightweight repository checks only. No paid cloud host, runn
 
 ## Safety
 
-Do not flash experimental images on a daily-use phone. Bootloader unlocking and flashing can erase data, affect device security and make a device unusable if images are incorrect. No image from this repository should be considered safe to install until it is explicitly marked as tested for the exact device/build.
+Do not flash experimental images on a daily-use phone. Bootloader unlocking and flashing can erase data, affect device security and make a device unusable if images are incorrect. No image from this repository should be considered safe to install until it is explicitly marked as tested for the exact device/build. Do not unlock, erase, flash or change critical partitions as part of repository setup.
 
 ## Contributing
 
