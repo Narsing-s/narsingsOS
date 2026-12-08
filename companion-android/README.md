@@ -8,6 +8,8 @@ This is the first installable-app source prototype, separate from the NarsingOS 
 - A local-only preference switch for a possible future remote-AI feature. It does not connect to an AI provider.
 - A confirmation-protected action to clear the app's local preference.
 - A transparency dialog describing app data and permissions.
+- TalkBack description for the local-only AI preference, including its current state.
+- Minimum 48dp touch targets for action buttons.
 
 ## Privacy baseline
 - No `INTERNET` permission.
@@ -16,6 +18,10 @@ This is the first installable-app source prototype, separate from the NarsingOS 
 - One local preference is stored in app-private SharedPreferences.
 - Core screen works offline.
 - Reset local preferences clears the stored preference after confirmation.
+
+## Accessibility
+
+The preference control exposes a state-aware content description for TalkBack. Action buttons use at least 48dp height. This is an initial accessibility baseline, not a substitute for testing with TalkBack, large font/display settings and switch access on real devices.
 
 ## Build
 Open this directory as an Android Gradle project in Android Studio, or use a compatible Gradle 8.9 + JDK 17 environment with Android SDK platform 35:
@@ -27,4 +33,4 @@ gradle assembleDebug
 The APK output, if a build succeeds, is under `app/build/outputs/apk/debug/`. CI uploads the debug APK with a SHA-256 checksum.
 
 ## Important limitations
-This is an early prototype, not a release APK and not the NarsingOS operating system. It has not yet been built or tested on a Pixel 10a. Settings shortcuts can vary by Android version and OEM. Verify behavior on supported devices before release.
+This is an early prototype, not a release APK and not the NarsingOS operating system. CI has successfully built the debug APK, but it has not been installed or tested on a physical Pixel 10a. Settings shortcuts can vary by Android version and OEM. Verify behavior on supported devices before release.

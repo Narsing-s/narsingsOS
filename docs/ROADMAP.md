@@ -45,6 +45,8 @@
 - [x] Define a low-risk companion app track that runs as a normal Android app
 - [x] Specify first-release privacy checkup and consent-first AI requirements
 - [x] Create the first native Android companion dashboard prototype
+- [x] Add state-aware TalkBack description for the local-only AI preference and 48dp action-button targets
+- [x] Build debug APK and SHA-256 checksum in GitHub Actions
 - [x] Add a privacy-minimal manifest and a free GitHub Actions debug-build workflow
 - [ ] Build and test the companion app on supported Android versions
 - [ ] Verify all Android Settings shortcuts on Pixel 10a
