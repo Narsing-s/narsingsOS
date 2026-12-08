@@ -58,6 +58,9 @@ class MainActivity : Activity() {
         page.addView(actionCard("Android privacy", "Visit Android's own privacy controls. NarsingOS Companion does not scan or change other apps.", "Open privacy settings") {
             openIntent(Intent(Settings.ACTION_PRIVACY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         })
+        page.addView(actionCard("Security & updates", "Review your device screen lock, security options and available system update controls. This app does not change them.", "Open security settings") {
+            openIntent(Intent(Settings.ACTION_SECURITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        })
 
         page.addView(sectionTitle("AI privacy"))
         val aiCard = card()
@@ -128,6 +131,8 @@ class MainActivity : Activity() {
             isAllCaps = false
             setTextColor(bgColor)
             setBackgroundColor(mint)
+            contentDescription = "$action. $title. $description"
+            minHeight = dp(48)
             setOnClickListener { onClick() }
         }
         box.addView(button, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
