@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in README.md CONTRIBUTING.md docs/ROADMAP.md docs/DEVICE_SUPPORT.md docs/PIXEL_10A_RESEARCH.md docs/CLOUD_BUILD_HOST.md docs/FREE_DEVELOPMENT.md scripts/check-build-host.sh .devcontainer/devcontainer.json .devcontainer/post-create.sh; do
+          for file in README.md CONTRIBUTING.md docs/ROADMAP.md docs/DEVICE_SUPPORT.md docs/PIXEL_10A_RESEARCH.md docs/CLOUD_BUILD_HOST.md docs/FREE_DEVELOPMENT.md docs/PRODUCT_VISION.md docs/AI_PRIVACY_ARCHITECTURE.md docs/PIXEL_10A_IMPLEMENTATION_PLAN.md docs/COMMUNITY.md scripts/check-build-host.sh .devcontainer/devcontainer.json .devcontainer/post-create.sh; do
             test -s "$file" || { echo "Missing or empty required file: $file"; exit 1; }
             echo "[PASS] $file"
           done
@@ -37,6 +37,16 @@ jobs:
           bash -n scripts/check-build-host.sh
           bash -n .devcontainer/post-create.sh
           python3 -m json.tool .devcontainer/devcontainer.json >/dev/null
+
+      - name: Check product and privacy commitments
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'AI' docs/PRODUCT_VISION.md
+          grep -qi 'local-first' docs/AI_PRIVACY_ARCHITECTURE.md
+          grep -qi 'explicit confirmation' docs/AI_PRIVACY_ARCHITECTURE.md
+          grep -qi 'No paid infrastructure' docs/ROADMAP.md
+          echo "Product and privacy commitment checks passed."
 
       - name: Check documentation safety gates
         shell: bash
