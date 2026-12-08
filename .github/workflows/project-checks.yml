@@ -25,13 +25,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in README.md CONTRIBUTING.md docs/ROADMAP.md docs/DEVICE_SUPPORT.md docs/PIXEL_10A_RESEARCH.md docs/CLOUD_BUILD_HOST.md scripts/check-build-host.sh; do
+          for file in README.md CONTRIBUTING.md docs/ROADMAP.md docs/DEVICE_SUPPORT.md docs/PIXEL_10A_RESEARCH.md docs/CLOUD_BUILD_HOST.md scripts/check-build-host.sh .devcontainer/devcontainer.json .devcontainer/post-create.sh; do
             test -s "$file" || { echo "Missing or empty required file: $file"; exit 1; }
             echo "[PASS] $file"
           done
 
       - name: Check shell script syntax
         run: bash -n scripts/check-build-host.sh
+          bash -n .devcontainer/post-create.sh
+          python3 -m json.tool .devcontainer/devcontainer.json >/dev/null
 
       - name: Check documentation safety gates
         shell: bash
